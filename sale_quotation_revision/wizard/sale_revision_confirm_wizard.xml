@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sale_order_confirm_wizard" model="ir.ui.view">
+        <field name="name">sale.quotation.confirm.wizard.form</field>
+        <field name="model">sale.quotation.confirm.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                <group>
+                    <field name="sale_order_id" invisible="1"/>
+                    <field name="date" string="Revision Date"/>
+                </group>
+                <group>
+                    <field name="note" string="Note"/>
+                </group>
+                </group>
+                <footer>
+                    <button string="Cancel" type="object" special="cancel"
+                            />
+                    <button string="Confirm" type="object" class="btn-primary"
+                            name="action_confirm_revision"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

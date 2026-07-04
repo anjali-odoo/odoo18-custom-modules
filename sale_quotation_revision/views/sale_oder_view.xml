@@ -1,0 +1,38 @@
+    <odoo>
+    <record id="view_order_form_revision" model="ir.ui.view">
+        <field name="name">sale.order.form.revision</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//div[@class='oe_button_box']" position="inside">
+                <button name="action_view_revisions"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-history"
+                        invisible ="revision_count == 0"
+                        string="Revisions">
+                    <field name="revision_count" widget="statinfo"/>
+                </button>
+            </xpath>
+
+            <xpath expr="//header" position="inside">
+                <button name="action_view_revisions" string="Revise Quotation"
+                        type="object"
+                        invisible ="state !='draft'"
+                        class="btn-primary"/>
+            </xpath>
+            <xpath expr="//page[@name='other_information']" position="after">
+                <page string="Revisions" invisible ="revision_count == 0">
+                        <field name="revision_line_ids">
+                        <list editable="bottom" create='0' delete='0'>
+                            <field name="revision_date" string="Revision Date"/>
+                            <field name="note"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+
