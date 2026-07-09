@@ -5,6 +5,7 @@
         <field name="inherit_id" ref="sale.view_order_form"/>
         <field name="arch" type="xml">
 
+            
             <xpath expr="//div[@class='oe_button_box']" position="inside">
                 <button name="action_view_revisions"
                         type="object"
