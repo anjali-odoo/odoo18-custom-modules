@@ -1,0 +1,7 @@
+<odoo>
+    <record id="group_undelivered_orders_user" model="res.groups">
+        <field name="name">Undelivered Orders User</field>
+        <field name="category_id" ref="base.module_category_sales"/>
+    </record>
+
+</odoo>
