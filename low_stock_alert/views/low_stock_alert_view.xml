@@ -1,0 +1,58 @@
+<odoo>
+    <!-- List View -->
+    <record id="view_low_stock_report_list" model="ir.ui.view">
+        <field name="name">low.stock.report.list</field>
+        <field name="model">low.stock.report</field>
+        <field name="arch" type="xml">
+            <list string="Low Stock Report">
+                <field name="product_id" optional="show"/>
+                <field name="qty_available" string="Quantity Available" optional="show"/>
+                <field name="min_qty" string="Minimum Quantity" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_low_stock_report_search" model="ir.ui.view">
+        <field name="name">low.stock.report.search</field>
+        <field name="model">low.stock.report</field>
+        <field name="arch" type="xml">
+            <search string="Low Stock Report">
+                <field name="product_id" options='{"no_create": True}'/>
+                <field name="qty_available"/>
+                <field name="min_qty"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_low_stock_report_form" model="ir.ui.view">
+        <field name="name">low.stock.report.form</field>
+        <field name="model">low.stock.report</field>
+        <field name="arch" type="xml">
+            <form string="Low Stock Report">
+                <sheet>
+                    <group>
+                        <field name="product_id" options='{"no_create": True}'/>
+                        <field name="qty_available"/>
+                        <field name="min_qty"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_low_stock_report" model="ir.actions.act_window">
+        <field name="name">Low Stock Report</field>
+        <field name="res_model">low.stock.report</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_low_stock_report_search"/>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_low_stock_report"
+              name="Low Stock Report"
+              parent="stock.menu_product_stock"
+              action="action_low_stock_report"/>
+</odoo>
