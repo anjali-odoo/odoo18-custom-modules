@@ -4,7 +4,7 @@
         <field name="name">low.stock.report.list</field>
         <field name="model">low.stock.report</field>
         <field name="arch" type="xml">
-            <list string="Low Stock Report">
+            <list string="Low Stock Report" create="false" edit="false">
                 <field name="product_id" optional="show"/>
                 <field name="qty_available" string="Quantity Available" optional="show"/>
                 <field name="min_qty" string="Minimum Quantity" optional="show"/>
@@ -18,7 +18,7 @@
         <field name="model">low.stock.report</field>
         <field name="arch" type="xml">
             <search string="Low Stock Report">
-                <field name="product_id" options='{"no_create": True}'/>
+                <field  name="product_id" options='{"no_create": True}'/>
                 <field name="qty_available"/>
                 <field name="min_qty"/>
             </search>
